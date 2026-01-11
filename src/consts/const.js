@@ -1,0 +1,1 @@
+export const REQUIRED_OPTIONS_PER_MEAL = 4;
