@@ -30,11 +30,24 @@ export function normalizeEquivalentsForExport(equivalents = {}) {
 
 export function summarizeEquivalents(equivalents = {}) {
   const normalized = normalizeEquivalents(equivalents);
-  const entries = Object.entries(normalized);
+  const orderedKeys = [
+    "animalProtein",
+    "cerealsWithoutFat",
+    "vegetables",
+    "fatsWithoutProtein",
+    "fatsWithProtein",
+  ];
+  const orderedEntries = orderedKeys
+    .filter(key => normalized[key] != null)
+    .map(key => [key, normalized[key]]);
+  const remainingEntries = Object.entries(normalized).filter(
+    ([key]) => !orderedKeys.includes(key)
+  );
+  const entries = [...orderedEntries, ...remainingEntries];
 
   if (entries.length === 0) return "-";
 
   return entries
-    .map(([key, value]) => `${EQUIVALENT_LABEL[key] ?? key} ${value}`)
+    .map(([key, value]) => `${value} ${EQUIVALENT_LABEL[key] ?? key}`)
     .join(", ");
 }

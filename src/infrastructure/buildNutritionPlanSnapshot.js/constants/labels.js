@@ -19,10 +19,10 @@ export const ACTIVITY_LABEL = {
 export const EQUIVALENT_LABEL = {
   vegetables: "Verduras",
   fruits: "Frutas",
-  cerealsWithoutFat: "Cereales s/grasa",
-  fatsWithoutProtein: "Grasas s/proteína",
-  fatsWithProtein: "Grases con proteína",
-  animalProtein: "Proteína de orígen animal",
+  cerealsWithoutFat: "Cereales",
+  fatsWithoutProtein: "Grasas s/p",
+  fatsWithProtein: "Grases c/p",
+  animalProtein: "Proteína animal",
 };
 
 export const EMPTY_EQUIVALENTS = {
